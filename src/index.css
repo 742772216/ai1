@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0a0a0f;
+  --color-panel: #111118;
+  --color-panel-hover: #1a1a24;
+  --color-surface: #16161f;
+  --color-surface-hover: #1f1f2a;
+  --color-border: #1f1f2e;
+  --color-border-focus: #f59e0b;
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #8f8fa3;
+  --color-text-tertiary: #5c5c6d;
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  --color-input: #3b82f6;
+  --color-ai: #a78bfa;
+  --color-output: #34d399;
+  --color-utility: #9ca3af;
+  --color-info: #38bdf8;
+  --color-warning: #f59e0b;
+  --color-error: #f87171;
+  --color-success: #34d399;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* React Flow overrides */
+.react-flow {
+  --xy-edge-stroke: #2a2a3a;
+  --xy-edge-stroke-selected: #f59e0b;
+  --xy-connectionline-stroke: #f59e0b;
+  --xy-handle-background: #4b4b5e;
+  --xy-handle-border-color: #6b6b7b;
+  --xy-minimap-background-color: #111118;
+  --xy-minimap-mask-background-color: rgba(0, 0, 0, 0.6);
+}
+
+.react-flow__node {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #16161f;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.react-flow__handle:hover {
+  background: #f59e0b;
+  transform: scale(1.15);
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__controls {
+  background: #111118;
+  border: 1px solid #1f1f2e;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.react-flow__controls-button {
+  background: transparent;
+  color: #8f8fa3;
+  border: none;
+  border-bottom: 1px solid #1f1f2e;
+}
+
+.react-flow__controls-button:hover {
+  background: #1a1a24;
+  color: #f0f0f5;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111118;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4a;
+}
+
+/* Focus states */
+*:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(245, 158, 11, 0.25);
+  color: #f0f0f5;
+}
+
+/* Custom components */
+.input-base {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-base::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.input-base:hover {
+  border-color: #2f2f3e;
+}
+
+.input-base:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+select.input-base {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238f8fa3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  padding-right: 2rem;
+}

@@ -1,0 +1,30 @@
+{
+  "defaultProvider": "deepseek",
+  "providers": {
+    "deepseek": {
+      "apiKey": "sk-c4af76c4729344ed9ac1d82cbcc27c31",
+      "baseURL": "https://api.deepseek.com/v1",
+      "defaultModel": "deepseek-chat"
+    },
+    "openai": {
+      "apiKey": "",
+      "baseURL": "https://api.openai.com/v1",
+      "defaultModel": "gpt-4o"
+    },
+    "qwen": {
+      "apiKey": "",
+      "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "defaultModel": "qwen-max"
+    },
+    "kimi": {
+      "apiKey": "",
+      "baseURL": "https://api.moonshot.cn/v1",
+      "defaultModel": "moonshot-v1-8k"
+    },
+    "ollama": {
+      "apiKey": "ollama",
+      "baseURL": "http://localhost:11434/v1",
+      "defaultModel": "llama3.1"
+    }
+  }
+}

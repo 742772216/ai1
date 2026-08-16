@@ -1,0 +1,86 @@
+{
+  "name": "Demo: AI 生成短视频分镜",
+  "version": "0.1.0",
+  "nodes": [
+    {
+      "id": "topic",
+      "type": "scriptNode",
+      "position": { "x": 80, "y": 120 },
+      "data": {
+        "nodeType": "topic_input",
+        "label": "主题输入",
+        "value": "介绍一款新出的降噪耳机"
+      }
+    },
+    {
+      "id": "style",
+      "type": "scriptNode",
+      "position": { "x": 80, "y": 240 },
+      "data": {
+        "nodeType": "style_input",
+        "label": "风格输入",
+        "value": "科技感短视频广告"
+      }
+    },
+    {
+      "id": "duration",
+      "type": "scriptNode",
+      "position": { "x": 80, "y": 360 },
+      "data": {
+        "nodeType": "duration_input",
+        "label": "时长输入",
+        "value": 60
+      }
+    },
+    {
+      "id": "audience",
+      "type": "scriptNode",
+      "position": { "x": 80, "y": 480 },
+      "data": {
+        "nodeType": "audience_input",
+        "label": "受众输入",
+        "value": "18-35 岁城市白领，关注效率和品质"
+      }
+    },
+    {
+      "id": "outline",
+      "type": "scriptNode",
+      "position": { "x": 360, "y": 240 },
+      "data": {
+        "nodeType": "outline_generator",
+        "label": "大纲生成",
+        "provider": "deepseek",
+        "model": "deepseek-chat"
+      }
+    },
+    {
+      "id": "storyboard",
+      "type": "scriptNode",
+      "position": { "x": 640, "y": 240 },
+      "data": {
+        "nodeType": "storyboard_generator",
+        "label": "分镜生成",
+        "provider": "deepseek",
+        "model": "deepseek-chat"
+      }
+    },
+    {
+      "id": "output",
+      "type": "scriptNode",
+      "position": { "x": 920, "y": 240 },
+      "data": {
+        "nodeType": "storyboard_output",
+        "label": "分镜预览"
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "topic", "sourceHandle": "topic", "target": "outline", "targetHandle": "topic" },
+    { "id": "e2", "source": "style", "sourceHandle": "style", "target": "outline", "targetHandle": "style" },
+    { "id": "e3", "source": "duration", "sourceHandle": "duration", "target": "outline", "targetHandle": "duration" },
+    { "id": "e4", "source": "audience", "sourceHandle": "audience", "target": "outline", "targetHandle": "audience" },
+    { "id": "e5", "source": "outline", "sourceHandle": "outline", "target": "storyboard", "targetHandle": "outline" },
+    { "id": "e6", "source": "duration", "sourceHandle": "duration", "target": "storyboard", "targetHandle": "duration" },
+    { "id": "e7", "source": "storyboard", "sourceHandle": "shots", "target": "output", "targetHandle": "shots" }
+  ]
+}
